@@ -18,4 +18,25 @@ contract Employee {
         string email;
         TypeContract typeContract;
     }
+
+    mapping(uint => EmployeeData) public employees;
+    uint public employeeCount;
+
+    function addEmployee(
+        string memory _nom,
+        string memory _prenom,
+        string memory _email,
+        TypeContract _typeContract
+    ) public {
+        employeeCount++;
+
+        employees[employeeCount] = EmployeeData(
+            employeeCount,
+            _nom,
+            _prenom,
+            _email,
+            _typeContract
+        );
+    }
+
 }
