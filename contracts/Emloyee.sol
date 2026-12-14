@@ -59,4 +59,21 @@ contract Employee {
             emp.typeContract
         );
     }
+
+    function updateEmployee(
+        uint _id,
+        string memory _nom,
+        string memory _prenom,
+        string memory _email,
+        TypeContract _typeContract
+    ) public {
+            require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+
+            EmployeeData storage emp = employees[_id];
+
+            emp.nom = _nom;
+            emp.prenom = _prenom;
+            emp.email = _email;
+            emp.typeContract = _typeContract;
+    }
 }
