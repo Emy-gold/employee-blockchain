@@ -11,6 +11,7 @@ contract Employee {
         STAGE
     }
 
+    //define the data of the contract employee
     struct EmployeeData {
         uint id;
         string nom;
@@ -19,9 +20,11 @@ contract Employee {
         TypeContract typeContract;
     }
 
+    //create the emplyee dictionary
     mapping(uint => EmployeeData) public employees;
     uint public employeeCount;
 
+    // create the add function of employee
     function addEmployee(
         string memory _nom,
         string memory _prenom,
@@ -37,6 +40,23 @@ contract Employee {
             _email,
             _typeContract
         );
+        emit EmployeeAdded(employeeCount);
     }
+    event EmployeeAdded(uint id);
 
+    //add the get employee function
+    function getEmployee(uint _id)
+    public view 
+    returns(uint, string memory, string memory, string memory, TypeContract){
+        require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+        EmployeeData memory emp = employees[_id];
+
+        return(
+            emp.id,
+            emp.nom,
+            emp.prenom,
+            emp.email,
+            emp.typeContract
+        );
+    }
 }
