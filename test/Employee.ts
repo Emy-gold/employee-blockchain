@@ -126,4 +126,21 @@ describe("Employee", function (){
             )
         ).to.be.revertedWith("Not authorized");
     });
+
+    it("Should prevent non-owners from deleting employees", async function () {
+        const [owner, otherAccount] = await ethers.getSigners();
+
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee(
+            "Emy",
+            "Gold",
+            "emygold@test.com",
+            0
+        );
+
+        await expect(
+            employee.connect(otherAccount).deleteEmployee(1)
+        ).to.be.revertedWith("Not authorized");
+    });
 });
