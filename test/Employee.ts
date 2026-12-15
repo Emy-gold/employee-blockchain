@@ -88,4 +88,19 @@ describe("Employee", function (){
 
         expect(await employee.getEmployeeCount()).to.equal(2n);     
     });
+
+    it("Should prevent non-owners from adding employees", async function () {
+        const [owner, otherAccount] = await ethers.getSigners();
+
+        const employee = await ethers.deployContract("Employee");
+
+        await expect(
+            employee.connect(otherAccount).addEmployee(
+            "Smith",
+            "John",
+            "john@example.com",
+            0
+            )
+        ).to.be.revertedWith("Not authorized");
+    });
 });
