@@ -84,4 +84,9 @@ contract Employee {
 
         delete employees[_id];
     }
+
+    //add the get employee count function 
+    function getEmployeeCount() public view returns (uint){
+        return employeeCount;
+    }
 }
