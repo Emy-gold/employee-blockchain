@@ -62,4 +62,21 @@ describe("Employee", function (){
             expect(employeeData[3]).to.equal("emygold@test.com");
             expect(employeeData[4]).to.equal(1n);
     });
+
+    it("Should delete an existing employee", async function () {
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee(
+            "Emy",
+            "Gold",
+            "emygold@test.com",
+            0
+        );
+
+        await employee.deleteEmployee(1);
+
+        await expect(
+            employee.getEmployee(1)
+        ).to.be.revertedWith("Employee does not exist");
+    });
 });
