@@ -48,7 +48,7 @@ contract Employee {
     function getEmployee(uint _id)
     public view 
     returns(uint, string memory, string memory, string memory, TypeContract){
-        require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+        require(employees[_id].id != 0, "Employee does not exist");
         EmployeeData memory emp = employees[_id];
 
         return(
@@ -68,7 +68,7 @@ contract Employee {
         string memory _email,
         TypeContract _typeContract
     ) public {
-            require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+            require(employees[_id].id != 0, "Employee does not exist");
 
             EmployeeData storage emp = employees[_id];
 
@@ -80,7 +80,7 @@ contract Employee {
 
     //add the delete employee function
     function deleteEmployee(uint _id) public {
-        require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+        require(employees[_id].id != 0, "Employee does not exist");
 
         delete employees[_id];
     }
