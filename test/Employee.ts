@@ -96,10 +96,33 @@ describe("Employee", function (){
 
         await expect(
             employee.connect(otherAccount).addEmployee(
-            "Smith",
-            "John",
-            "john@example.com",
+            "Emy",
+            "Gold",
+            "emygold@test.com",
             0
+            )
+        ).to.be.revertedWith("Not authorized");
+    });
+
+    it("Should prevent non-owners from updating employees", async function () {
+        const [owner, otherAccount] = await ethers.getSigners();
+
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee(
+            "Emy",
+            "Gold",
+            "emygold@test.com",
+            0
+        );
+
+        await expect(
+            employee.connect(otherAccount).updateEmployee(
+            1,
+            "Iman",
+            "Golden",
+            "emygold@test.com",
+            1
             )
         ).to.be.revertedWith("Not authorized");
     });
