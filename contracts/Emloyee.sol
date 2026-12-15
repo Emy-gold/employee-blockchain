@@ -60,6 +60,7 @@ contract Employee {
         );
     }
 
+    //add the update function
     function updateEmployee(
         uint _id,
         string memory _nom,
@@ -75,5 +76,12 @@ contract Employee {
             emp.prenom = _prenom;
             emp.email = _email;
             emp.typeContract = _typeContract;
+    }
+
+    //add the delete employee function
+    function deleteEmployee(uint _id) public {
+        require(_id > 0 && _id <= employeeCount, "Employee does not exist");
+
+        delete employees[_id];
     }
 }
