@@ -164,4 +164,19 @@ describe("Employee", function (){
             )
         ).to.emit(employee, "EmployeeUpdated").withArgs(1n);
     });
+
+    it("Should emit EmployeeDeleted when deleting an employee", async function () {
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee(
+            "Smith",
+            "John",
+            "john@example.com",
+            0
+        );
+
+        await expect(
+            employee.deleteEmployee(1)
+        ).to.emit(employee, "EmployeeDeleted").withArgs(1n);
+    });
 });
