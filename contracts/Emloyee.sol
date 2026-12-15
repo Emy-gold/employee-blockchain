@@ -85,14 +85,18 @@ contract Employee {
             emp.prenom = _prenom;
             emp.email = _email;
             emp.typeContract = _typeContract;
-    }
+            
+            emit EmployeeUpdated(_id);
+    } event EmployeeUpdated(uint id);
+
 
     //add the delete employee function
     function deleteEmployee(uint _id) public onlyOwner {
         require(employees[_id].id != 0, "Employee does not exist");
 
         delete employees[_id];
-    }
+        emit EmployeeDeleted(_id);
+    } event EmployeeDeleted(uint id);
 
     //add the get employee count function 
     function getEmployeeCount() public view returns (uint){

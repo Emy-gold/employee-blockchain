@@ -143,4 +143,25 @@ describe("Employee", function (){
             employee.connect(otherAccount).deleteEmployee(1)
         ).to.be.revertedWith("Not authorized");
     });
+    
+    it("Should emit EmployeeUpdated when updating an employee", async function () {
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee(
+            "Smith",
+            "John",
+            "john@example.com",
+            0
+        );
+
+        await expect(
+            employee.updateEmployee(
+            1,
+            "Doe",
+            "Jane",
+            "jane@example.com",
+            1
+            )
+        ).to.emit(employee, "EmployeeUpdated").withArgs(1n);
+    });
 });
