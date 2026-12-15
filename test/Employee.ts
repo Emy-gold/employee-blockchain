@@ -79,4 +79,13 @@ describe("Employee", function (){
             employee.getEmployee(1)
         ).to.be.revertedWith("Employee does not exist");
     });
+
+    it("Should return the correct employee count", async function () {
+        const employee = await ethers.deployContract("Employee");
+
+        await employee.addEmployee("Smith", "John", "john@example.com", 0);
+        await employee.addEmployee("Doe", "Jane", "jane@example.com", 1);
+
+        expect(await employee.getEmployeeCount()).to.equal(2n);     
+    });
 });
