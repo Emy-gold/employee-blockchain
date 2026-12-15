@@ -3,7 +3,16 @@ pragma solidity ^0.8.39;
 
 
 contract Employee {
-    
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not authorized");
+        _;
+    }
     
     enum TypeContract{
         CDI,
@@ -30,7 +39,7 @@ contract Employee {
         string memory _prenom,
         string memory _email,
         TypeContract _typeContract
-    ) public {
+    ) public onlyOwner {
         employeeCount++;
 
         employees[employeeCount] = EmployeeData(
@@ -67,7 +76,7 @@ contract Employee {
         string memory _prenom,
         string memory _email,
         TypeContract _typeContract
-    ) public {
+    ) public onlyOwner {
             require(employees[_id].id != 0, "Employee does not exist");
 
             EmployeeData storage emp = employees[_id];
@@ -79,7 +88,7 @@ contract Employee {
     }
 
     //add the delete employee function
-    function deleteEmployee(uint _id) public {
+    function deleteEmployee(uint _id) public onlyOwner {
         require(employees[_id].id != 0, "Employee does not exist");
 
         delete employees[_id];
