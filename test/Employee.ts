@@ -23,4 +23,19 @@ describe("Employee", function (){
         expect(employeeData[3]).to.equal("emygold@test.com");
         expect(employeeData[4]).to.equal(0n);
     });
+
+    it("Should emit EmployeeAdded when adding an employee", async function () {
+        const employee = await ethers.deployContract("Employee");
+
+        await expect(
+            employee.addEmployee(
+                "Emy",
+                "Gold",
+                "emygold@test.com",
+                0
+            )
+        ).to.emit(employee, "EmployeeAdded").withArgs(1n);
+    });
+
+    
 });
