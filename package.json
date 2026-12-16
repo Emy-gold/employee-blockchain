@@ -19,5 +19,8 @@
   },
   "overrides": {
     "ws": "^8.23.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }
